@@ -8,11 +8,6 @@ install:
 install/devbox:
 	./install.sh --devbox
 
-.PHONY: update/kitty
-update/kitty:
-	wget "https://raw.githubusercontent.com/dexpota/kitty-themes/master/themes/gruvbox_dark.conf" \
-		-P ~/.config/kitty/kitty-themes/themes
-
 .PHONY: install/listen-on-camera
 install/listen-on-camera:
 	- mkdir -p ~/Library/Kern.io
