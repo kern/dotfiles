@@ -24,8 +24,9 @@ fi
 if ! command -v delta &>/dev/null; then
   echo "Installing delta..."
   ver="0.18.2"
-  deb="/tmp/git-delta_${ver}_amd64.deb"
-  curl -sSfL "https://github.com/dandavison/delta/releases/download/${ver}/git-delta_${ver}_amd64.deb" -o "${deb}"
+  arch="$(dpkg --print-architecture)"
+  deb="/tmp/git-delta_${ver}_${arch}.deb"
+  curl -sSfL "https://github.com/dandavison/delta/releases/download/${ver}/git-delta_${ver}_${arch}.deb" -o "${deb}"
   sudo dpkg -i "${deb}" >/dev/null
   rm -f "${deb}"
 fi
