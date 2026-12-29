@@ -36,6 +36,9 @@ On a remote Linux machine, use `make install/devbox` instead. It installs a tmux
 - `~/.gitconfig` keeps its contents and gains an include.
 - If a step fails, the rest still run and the failures are listed at the end.
 
+> [!WARNING]
+> On a new Mac, this sets Claude Code and Codex to run **without permission checks**. They can run any command and change any file without asking. To keep the normal checks, delete [`07_ai_tools.sh`](install.d/shared/07_ai_tools.sh) before running `make`. Existing Claude Code and Codex settings are left alone.
+
 ## What's included
 
 | Source | Sets up | Where |
