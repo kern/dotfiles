@@ -33,6 +33,12 @@ On a remote Linux machine, run `make install/devbox` to use a tmux config that n
 - **zsh:** put them in `~/.zshrc.local`.
 - **git:** put them in `~/.gitconfig`, below the include. They override the shared config.
 
+Commits are signed, and each Mac has its own key. Set it once per machine:
+
+```sh
+git config --global user.signingkey <key id>
+```
+
 ## License
 
 Released under the [MIT License](LICENSE).
