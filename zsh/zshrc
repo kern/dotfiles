@@ -54,7 +54,7 @@ alias gco='git checkout'
 alias gc='git commit -av'
 alias gb='git branch'
 alias gp='git push origin $(git branch --show-current)'
-alias gpf='git push --force origin $(git branch --show-current)'
+alias gpf='git push --force-with-lease origin $(git branch --show-current)'
 alias c='claude --dangerously-skip-permissions'
 alias editzsh='nvim ~/.zshrc'
 alias sourcezsh='source ~/.zshrc'
@@ -73,7 +73,13 @@ fi
 if command -v rg &>/dev/null; then
   export FZF_DEFAULT_COMMAND='rg --files --hidden --smart-case --follow --glob "!.git/*"'
 fi
-[[ -f "${HOME}/.fzf.zsh" ]] && source "${HOME}/.fzf.zsh"
+if command -v fzf &>/dev/null; then
+  if fzf --zsh &>/dev/null; then
+    source <(fzf --zsh)
+  elif [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
+    source /usr/share/doc/fzf/examples/key-bindings.zsh # Debian/Ubuntu, fzf < 0.48
+  fi
+fi
 
 # zoxide (cd replacement)
 if command -v zoxide &>/dev/null; then
@@ -104,40 +110,65 @@ setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 
-# fastrebase
-function fastrebase() {
-  git fetch origin
-  UPSTREAM_BRANCH="${1:-origin/master}"
-  MERGE_BASE=$(git merge-base "$UPSTREAM_BRANCH" HEAD)
-  if [[ -n "$(git status -s)" ]]; then
-    if read -q "choice?You have unstaged changes. Stash them? [yn] "; then
-      git add .
-      git stash
-    else
-      return
-    fi
+# rebase helpers
+# Both default to the remote's default branch, save a backup branch, and restore
+# stashed changes once the rebase succeeds.
+function _rebase_prepare() {
+  git fetch origin || return 1
+  _rebase_upstream="${1:-$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD)}"
+  _rebase_stashed=0
+  if [[ -z "$_rebase_upstream" ]]; then
+    echo "No default branch known for origin. Run: git remote set-head origin --auto" >&2
+    return 1
   fi
-  git branch kern/backups/$(date +%s)
-  git reset --soft "$MERGE_BASE"
-  git commit -n --edit -m"$(git log --format=%B --reverse HEAD..HEAD@{1})"
-  git rebase "$UPSTREAM_BRANCH"
+  if [[ -n "$(git status -s)" ]]; then
+    read -q "choice?You have uncommitted changes. Stash them? [yn] " || return 1
+    echo
+    git stash push --include-untracked || return 1
+    _rebase_stashed=1
+  fi
+  git branch "kern/backups/$(date +%s)"
 }
 
-# irebase
-function irebase() {
-  git fetch origin
-  UPSTREAM_BRANCH="${1:-origin/master}"
-  MERGE_BASE=$(git merge-base "$UPSTREAM_BRANCH" HEAD)
-  if [[ -n "$(git status -s)" ]]; then
-    if read -q "choice?You have unstaged changes. Stash them? [yn] "; then
-      git add .
-      git stash
-    else
-      return
+function _rebase_restore() {
+  (( _rebase_stashed )) || return 0
+  if [[ "$1" == 0 ]]; then
+    git stash pop
+  else
+    echo "Your changes are still stashed. Run 'git stash pop' when the rebase is done." >&2
+  fi
+}
+
+# fastrebase: squash the branch into one commit, then rebase it
+function fastrebase() {
+  _rebase_prepare "$1" || return 1
+  local head merge_base result
+  head=$(git rev-parse HEAD)
+  if ! merge_base=$(git merge-base "$_rebase_upstream" HEAD); then
+    _rebase_restore 0
+    return 1
+  fi
+  if [[ "$merge_base" != "$head" ]]; then
+    git reset --soft "$merge_base"
+    if ! git commit -n --edit -m "$(git log --format=%B --reverse "${merge_base}..${head}")"; then
+      git reset --soft "$head"
+      _rebase_restore 0
+      return 1
     fi
   fi
-  git branch kern/backups/$(date +%s)
-  git rebase -i "$UPSTREAM_BRANCH"
+  git rebase "$_rebase_upstream"
+  result=$?
+  _rebase_restore $result
+  return $result
+}
+
+# irebase: interactive rebase
+function irebase() {
+  _rebase_prepare "$1" || return 1
+  git rebase -i "$_rebase_upstream"
+  local result=$?
+  _rebase_restore $result
+  return $result
 }
 
 # cargo/rust

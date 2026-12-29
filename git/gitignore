@@ -29,10 +29,6 @@ Temporary Items
 .*.sw[a-z]
 *.un~
 Session.vim
-.vimrc
 
 # Sass
 .sass-cache
-
-# Swagger
-swagger.json

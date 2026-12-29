@@ -1,8 +1,6 @@
 #!/bin/bash
 # Symlink zshrc
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
-DOTFILES_DIR="${HOME}/.dotfiles"
-
-ln -sf "${DOTFILES_DIR}/zsh/zshrc" "${HOME}/.zshrc"
-echo "Linked zshrc."
+link zsh/zshrc "${HOME}/.zshrc"

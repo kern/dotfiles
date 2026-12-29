@@ -22,7 +22,7 @@ user = kern
 keepBackup = false
 
 [push]
-default = matching
+default = simple
 
 [credential]
 helper = cache

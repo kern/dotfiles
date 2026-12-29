@@ -2,22 +2,11 @@ CWD := $(shell pwd)
 
 .PHONY: install
 install:
-	mkdir -p ~/.config
-	mkdir -p ~/.config/alacritty
-	- ln -Fis $(CWD)/nvim ~/.config
-	- ln -Fis $(CWD)/kitty ~/.config
-	- ln -Fis $(CWD)/ghostty ~/.config
-	- ln -is $(CWD)/zsh/zshrc ~/.zshrc
-	- ln -is $(CWD)/other/hushlogin ~/.hushlogin
-	- ln -is $(CWD)/git/gitignore ~/.gitignore
-	- cp -n $(CWD)/git/gitconfig ~/.gitconfig
-	- ln -is $(CWD)/tmux/tmux.conf ~/.tmux.conf
-	- ln -is $(CWD)/alacritty/alacritty.yml ~/.config/alacritty/alacritty.yml
-	- ln -is $(CWD)/alacritty/base16-monokai.yml ~/.config/alacritty/base16-monokai.yml
-	- git clone https://github.com/chriskempson/base16-shell.git ~/.config/base16-shell
-	- $(CURDIR)/scripts/macos-defaults.sh
-	- $(CURDIR)/scripts/brew-install.sh
-	- $(CURDIR)/scripts/go-install.sh
+	./install.sh
+
+.PHONY: install/devbox
+install/devbox:
+	./install.sh --devbox
 
 .PHONY: update/kitty
 update/kitty:
@@ -31,6 +20,6 @@ install/listen-on-camera:
 	- ln -is $(CWD)/automation/io.kern.listen-on-camera.plist ~/Library/LaunchAgents/io.kern.listen-on-camera.plist
 	- launchctl load ~/Library/LaunchAgents/io.kern.listen-on-camera.plist
 
-.PHONY: install/listen-on-camera/upload
+.PHONY: install/listen-on-camera/unload
 install/listen-on-camera/unload:
 	- launchctl unload ~/Library/LaunchAgents/io.kern.listen-on-camera.plist
