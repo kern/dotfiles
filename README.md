@@ -114,4 +114,4 @@ git config --global user.signingkey <key id>
 
 ## License
 
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE). [`zsh/git-prompt.zsh`](zsh/git-prompt.zsh) is by Wolfgang Popp and keeps its own MIT license.
