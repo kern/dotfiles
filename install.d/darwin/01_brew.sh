@@ -1,13 +1,11 @@
 #!/bin/bash
-# Install brew packages
+# Install Homebrew packages
 set -euo pipefail
-
-DOTFILES_DIR="${HOME}/.dotfiles"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 if ! command -v brew &>/dev/null; then
   echo "Homebrew not found, skipping."
   exit 0
 fi
 
-bash "${DOTFILES_DIR}/scripts/brew-install.sh"
-echo "Brew packages installed."
+brew bundle --no-upgrade --file="${DOTFILES_DIR}/Brewfile"

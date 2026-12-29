@@ -1,7 +1,6 @@
 [user]
 name = Alex Kern
 email = alex@kern.io
-signingkey = 7C270B69AE6995E347736859EF051FACCACBEE25
 
 [color]
 diff = auto
@@ -22,7 +21,7 @@ user = kern
 keepBackup = false
 
 [push]
-default = matching
+default = simple
 
 [credential]
 helper = cache

@@ -8,7 +8,7 @@
 # Optional parameters:
 # @raycast.icon 💡
 
-ELGATO_LIGHT_HOST="192.168.1.64"
+ELGATO_LIGHT_HOST="${ELGATO_LIGHT_HOST:-192.168.0.199}"
 QUERY=${1:-toggle}
 
 if [[ $QUERY = toggle ]]; then

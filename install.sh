@@ -6,6 +6,7 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS="$(uname)"
 export DOTFILES_MODE="default"
+failed=()
 
 for arg in "$@"; do
   case "$arg" in
@@ -13,12 +14,21 @@ for arg in "$@"; do
   esac
 done
 
+# Everything is linked through ~/.dotfiles, so make sure it points at this checkout.
+if [[ ! -e "${HOME}/.dotfiles" ]]; then
+  ln -sfn "$DOTFILES_DIR" "${HOME}/.dotfiles"
+elif [[ ! "${HOME}/.dotfiles" -ef "$DOTFILES_DIR" ]]; then
+  echo "~/.dotfiles is a different checkout than ${DOTFILES_DIR}. Move it and try again." >&2
+  exit 1
+fi
+
+# Runs every script in a directory. One failure doesn't stop the rest.
 run_scripts() {
   local dir="$1"
   for script in "${dir}"/*.sh; do
     [[ -f "$script" ]] || continue
     echo "── $(basename "$script") ──"
-    bash "$script"
+    bash "$script" || failed+=("$(basename "$script")")
   done
 }
 
@@ -42,4 +52,8 @@ case "$OS" in
 esac
 
 echo ""
+if (( ${#failed[@]} > 0 )); then
+  echo "Finished with failures: ${failed[*]}" >&2
+  exit 1
+fi
 echo "Dotfiles install complete. (mode: ${DOTFILES_MODE})"

@@ -7,7 +7,9 @@
 
     <key>ProgramArguments</key>
     <array>
-      <string>/Users/akern/.dotfiles/automation/listen-for-camera.sh</string>
+      <string>/bin/sh</string>
+      <string>-c</string>
+      <string>exec "$HOME/.dotfiles/automation/listen-for-camera.sh"</string>
     </array>
 
     <key>RunAtLoad</key>
