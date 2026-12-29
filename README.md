@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://github.com/kern"><img src="docs/avatar.png" width="96" alt="Alex Kern"></a>
+</p>
+
 <h1 align="center">@kern's dotfiles</h1>
 
 <p align="center"><strong>WHAT THE HACK!</strong></p>
