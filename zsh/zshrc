@@ -192,11 +192,6 @@ if command -v kubectl &>/dev/null; then
   source <(kubectl completion zsh)
 fi
 
-# mcfly
-if command -v mcfly &>/dev/null; then
-  eval "$(mcfly init zsh)"
-fi
-
 # python3 (macOS homebrew)
 if [[ "$_OS" == "Darwin" && -d "/opt/homebrew/opt/python/libexec/bin" ]]; then
   export PATH="/opt/homebrew/opt/python/libexec/bin:${PATH}"
