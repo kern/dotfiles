@@ -25,6 +25,7 @@ brew "openai/tools/tunnel-client", trusted: true
 
 # Apps
 cask "1password"
+cask "1password-cli"
 cask "arq"
 cask "docker-desktop"
 cask "gcloud-cli"
