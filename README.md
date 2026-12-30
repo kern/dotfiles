@@ -103,6 +103,18 @@ Built on [LazyVim](https://www.lazyvim.org), with the Catppuccin Macchiato theme
 | <kbd>,</kbd> <kbd>,</kbd> | Open the file tree |
 | <kbd>,</kbd> <kbd>O</kbd> | Show the current folder in Finder |
 
+## Menu bar apps
+
+Three small apps made for my home desk setup. They look and work alike: click the icon to switch, right-click for settings.
+
+| | App | What it does |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/kern/awake/main/docs/icon.png" width="40" alt=""> | [Awake](https://github.com/kern/awake) | Keeps the MacBook running, even with the lid closed |
+| <img src="https://raw.githubusercontent.com/kern/alight/main/docs/icon.png" width="40" alt=""> | [Alight](https://github.com/kern/alight) | Turns Elgato lights on when the camera does |
+| <img src="https://raw.githubusercontent.com/kern/abuzz/main/docs/icon.png" width="40" alt=""> | [Abuzz](https://github.com/kern/abuzz) | Keeps the speakers from falling asleep |
+
+`make` doesn't install these. Each one's README has the steps.
+
 ## Machine-specific settings
 
 Keep anything that belongs to one machine out of this repo:
