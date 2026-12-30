@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs or updates my menu bar apps, building each from its repo in ~/Projects.
-# Usage: menubar-apps.sh [awake] [alight] [abuzz]   (all three by default)
+# Usage: menubar-apps.sh [awake] [alight] [abuzz] [assort]   (all four by default)
 # Set PROJECTS_DIR to keep the repos somewhere else.
 set -uo pipefail
 
@@ -39,13 +39,14 @@ install_app() {
   echo "Installed ${name}."
 }
 
-(( $# > 0 )) || set -- awake alight abuzz
+(( $# > 0 )) || set -- awake alight abuzz assort
 for app in "$@"; do
   echo "── ${app} ──"
   case "$app" in
     awake) name=Awake ;;
     alight) name=Alight ;;
     abuzz) name=Abuzz ;;
+    assort) name=Assort ;;
     *) echo "Unknown app: ${app}" >&2; failed+=("$app"); continue ;;
   esac
   install_app "$app" "$name" || failed+=("$app")

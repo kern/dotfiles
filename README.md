@@ -107,15 +107,16 @@ Built on [LazyVim](https://www.lazyvim.org), with the Catppuccin Macchiato theme
 
 ## Menu bar apps
 
-Three small apps made for my home desk setup. They look and work alike: click the icon to switch, right-click for settings.
+Four small apps made for my home desk setup. They look and work alike: click the icon to switch, right-click for settings.
 
 | | App | What it does |
 | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/kern/awake/main/docs/icon.png" width="40" alt=""> | [Awake](https://github.com/kern/awake) | Keeps the MacBook running, even with the lid closed |
 | <img src="https://raw.githubusercontent.com/kern/alight/main/docs/icon.png" width="40" alt=""> | [Alight](https://github.com/kern/alight) | Turns Elgato lights on when the camera does |
 | <img src="https://raw.githubusercontent.com/kern/abuzz/main/docs/icon.png" width="40" alt=""> | [Abuzz](https://github.com/kern/abuzz) | Keeps the speakers from falling asleep |
+| <img src="https://raw.githubusercontent.com/kern/assort/main/docs/icon.png" width="40" alt=""> | [Assort](https://github.com/kern/assort) | Sorts the Desktop, Downloads and screenshots into topic folders, using Claude Code or Codex |
 
-To install all three, or update them later:
+To install all four, or update them later:
 
 ```sh
 make install/apps
