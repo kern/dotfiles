@@ -28,6 +28,8 @@ make
 
 Then [set this machine's signing key](#machine-specific-settings), and log out and back in for the keyboard settings.
 
+For the [menu bar apps](#menu-bar-apps), also run `make install/apps`.
+
 On a remote Linux machine, use `make install/devbox` instead. It installs a tmux config that nests inside a local session. The Linux tools are installed with `apt`.
 
 `make` is safe to run again:
@@ -113,7 +115,13 @@ Three small apps made for my home desk setup. They look and work alike: click th
 | <img src="https://raw.githubusercontent.com/kern/alight/main/docs/icon.png" width="40" alt=""> | [Alight](https://github.com/kern/alight) | Turns Elgato lights on when the camera does |
 | <img src="https://raw.githubusercontent.com/kern/abuzz/main/docs/icon.png" width="40" alt=""> | [Abuzz](https://github.com/kern/abuzz) | Keeps the speakers from falling asleep |
 
-`make` doesn't install these. Each one's README has the steps.
+To install all three, or update them later:
+
+```sh
+make install/apps
+```
+
+This builds each app from its repo, which it clones into `~/Projects` if it isn't there already. It needs the Xcode Command Line Tools (`xcode-select --install`). `make` alone doesn't install the apps.
 
 ## Machine-specific settings
 
