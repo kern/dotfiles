@@ -20,6 +20,9 @@ brew "zsh"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
+# Connects local MCP servers to ChatGPT. Trusts only this formula, not the whole tap.
+brew "openai/tools/tunnel-client", trusted: true
+
 # Apps
 cask "1password"
 cask "arq"
