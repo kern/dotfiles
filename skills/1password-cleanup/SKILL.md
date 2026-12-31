@@ -45,6 +45,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Different passwords: check whether one is in the other's password history. If so, keep the item with the newer one. If not, ask.
 - Between a personal and a shared vault, keep the shared copy, unless its password is out of date.
 - Software licenses with the same name become one item holding every key.
+- Wallets: compare recovery phrases and keys in memory, not names. Two apps can hold the same wallet, and one app can hold several. When merging, label values that differ (`password / backup`).
 - Password items: merge into the matching login if there is one, otherwise turn them into a login or server item.
 
 ### Names
@@ -61,6 +62,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Keep the path if the host is shared by many customers and the path identifies the account (hosted forms, patient portals, mailing lists).
 - Prefer `https`, once it is known to load.
 - Add a missing website when it is obvious.
+- `op` can't change the website on a Crypto Wallet item. Set it when creating the item, or edit it in the app.
 - `--url` replaces only the primary website. Others must be removed in the app.
 - For a government or financial site, confirm the address with an official source, such as a `.gov` page that names it, before saving it.
 - A 403, timeout or bot check doesn't mean a site is dead. Try a real browser before deciding. Never get around a CAPTCHA.
@@ -71,7 +73,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Sites that are gone, parked, for sale or `.onion`, and services that have closed even if the address still loads.
 - Expired cards, IDs and memberships. An expiry in the month the item was created is probably a typo, so ask, and offer to clear just the expiry.
 - Logins with no username, and items from old jobs, schools or projects, after checking the notes.
-- Never on a rule alone: crypto wallets and recovery phrases, active financial accounts, government accounts, or someone else's items.
+- Never on a rule alone: crypto wallets and recovery phrases (they still control funds after the app is gone), sites paying out claims, active financial accounts, government accounts, or someone else's items.
 
 ### Vaults
 

@@ -26,6 +26,8 @@ mkdir -p <folder>/final && swift $S/fit.swift <folder>/raw <folder>/final
 - `icons.py` keeps the largest square image from 1Password, the site and the App Store. It takes an App Store icon only when the developer's website is the login's site, because lookalike apps copy names.
 - Anything under about 128 px looks soft. For those, the script lists the site's header logos. Save a good one into `raw/` (SVG is best). `fit.swift` centers wide logos on white.
 - Still nothing? Check the company's main site if the login is on a subdomain or store, and its support or store pages. Image addresses often carry a size (`-150x150`, `rs=w:180`, `s=2`), so try larger ones.
+- `icons.py` only covers logins. For wallets and other items with no website, look up the official site or App Store listing by hand. For a closed project, try its GitHub organization or repo, and check it isn't another project with the same name.
+- 1Password's own icon can also be faint or tiny. Look through the list in the app and replace those too.
 - For sites that block `curl`, use Chrome if the user allows it. Don't sign in or get past bot checks.
 - Look at every image yourself. Check it is that company's logo, not a stock photo, a parked page's, a parent company's, or that of the company hosting the login page. `og:image` is often just a photo.
 - Show all of them on one local page with numbers, titles and usernames. Set only what the user approves.
