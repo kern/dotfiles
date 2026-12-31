@@ -78,6 +78,12 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Move items to the vault for their topic (work, crypto, family) when one exists.
 - Moving an item makes a new copy and may lose its passkey. The CLI can't show which items have passkeys, so leave likely ones for the user to drag in the app.
 
+### Item types
+
+- Use the type that fits: self-custody crypto wallets are Crypto Wallet items, not logins, servers or bank accounts. Exchange accounts and other site sign-ins stay logins, because only logins autofill.
+- A type can't be changed in place. Create the new item, check it holds every value from the old one (including password history, notes, tags, websites and favorite), then archive the old one.
+- Put the recovery phrase in `recoveryPhrase`, even if it was saved as the password. With several phrases, keep each one under its own label. Store keys, PINs and phrases as concealed fields.
+
 ### Tags
 
 - Remove tags left by imports.
@@ -96,6 +102,7 @@ Read `references/icons.md` first. In short:
 - Writes go one at a time. On a 409 conflict, wait 3 seconds and retry.
 - Reads can run in parallel. `op item get -` takes a JSON list of items on stdin, about 60 at a time.
 - `op item edit <id> 'expiry[delete]'` clears one field. Use the field's ID.
+- Create items with secrets by piping JSON to `op item create --vault <id> -`, never through arguments or a file. `op item template get "Crypto Wallet"` shows the fields. That type is listed as `CUSTOM`, with `category_id` 115.
 - `--tags` replaces the whole list, and `--tags ""` clears it.
 - Titles with characters like `&` can be refused by the CLI. Rename those in the app.
 
