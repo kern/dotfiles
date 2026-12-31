@@ -82,7 +82,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - `op item move` makes a new copy with a new ID and may lose its passkey. The CLI can't show which items have passkeys, so check before moving, merging or replacing a login:
   - Last edited before June 2023, or not a login: it can't have one. Record these dates before making any edits, because each edit resets them.
   - Otherwise, open it in the 1Password app with computer use. An item with a passkey shows a **passkey** row. `app_*` tools do this in the background: type the title in the search field, click the first result, and check the title and vault.
-- No passkey: move it with `op`. Passkey: move it in the app with computer use, by dragging it onto the vault in the sidebar or from the item's menu. Try one first, check that the row is still there, and write the exact steps here. Don't combine or recreate it with `op`.
+- No passkey: move it with `op`. Passkey: move it in the app with computer use, with ⋮ at the top right of the item, then **Move…**. Do one first and check that the row is still there. Don't combine or recreate it with `op`.
 - Look for a copy in the destination vault first, and archive the duplicate instead of moving it.
 
 ### Item types
@@ -107,7 +107,7 @@ Read `references/icons.md` first. In short:
 ## op quirks
 
 - When `op` can't do something the user approved, do it in the 1Password app with computer use. Prefer the background `app_*` tools; take the full screen only if they can't do it. If `op` is only waiting for authorization, ask the user to approve it instead.
-- A login with a "sign in with" field points to another item, such as a Google login. If that item is moved, recreated or archived, the link can break, and `op` can't show where it points. In `op` output, such a field has the type `UNKNOWN`. `op item edit` fails on these logins, so edit them in the app.
+- A login with a "sign in with" field points to another item, such as a Google login. If that item is moved, recreated or archived, the link can break, and `op` can't show where it points. In `op` output, such a field has the type `UNKNOWN`. `op` can't edit or archive these logins. Use the app: **Edit**, or ⋮ then **Archive**. Click both in one `app_batch`, because the menu closes between calls.
 - Writes go one at a time. On a 409 conflict, wait 3 seconds and retry.
 - Reads can run in parallel. `op item get -` takes a JSON list of items on stdin, about 60 at a time.
 - `op item edit <id> 'expiry[delete]'` clears one field. Use the field's ID.

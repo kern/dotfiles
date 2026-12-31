@@ -29,7 +29,8 @@ mkdir -p <folder>/final && swift $S/fit.swift <folder>/raw <folder>/final
 - `icons.py` only covers logins. For wallets and other items with no website, look up the official site or App Store listing by hand. For a closed project, try its GitHub organization or repo, and check it isn't another project with the same name.
 - 1Password's own icon can also be faint or tiny. Look through the list in the app and replace those too.
 - For sites that block `curl`, use Chrome if the user allows it. Don't sign in or get past bot checks.
-- Look at every image yourself. Check it is that company's logo, not a stock photo, a parked page's, a parent company's, or that of the company hosting the login page. `og:image` is often just a photo.
+- Some sites draw their logo as inline SVG in the page header. Save that `<svg>` as a file, and narrow its `viewBox` to the symbol if it includes the name.
+- Look at every image yourself. Check it is that company's logo, not a stock photo, a parked page's, a parent company's, that of the company hosting the login page, or a framework's default icon. `og:image` is often just a photo.
 - Show all of them on one local page with numbers, titles and usernames. Set only what the user approves.
 
 ## 3. Set them in the app
