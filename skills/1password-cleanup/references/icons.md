@@ -59,8 +59,8 @@ Once it works, put about 6 logins in one `computer_batch`, with the zoom after e
 | A login with no username warns on Save | Click Save again |
 | "Discard your changes?" | Keep Editing, then Save |
 | A notification covers Save, and the batch stops | Take a screenshot, save, then recheck every login in that batch |
-| `op` reports an authorization timeout | Its prompt is hidden while you hold the screen. Release control first |
+| `op` reports an authorization timeout | Its prompt is hidden while you hold the screen. Release control first. Take the step 4 snapshot before asking for the screen |
 
 ## 4. Check
 
-Release full-screen control as soon as the last icon is saved. Compare the logins with a snapshot taken before step 3, using hashes and never saved values. Leave out blank fields: the app drops them when it saves, which looks like a change but isn't.
+Release full-screen control as soon as the last icon is saved. Compare the logins with a snapshot taken before step 3, using hashes and never saved values. Leave out blank fields: the app drops them when it saves, which looks like a change but isn't. Edit times can also switch between local time and UTC, so compare them as times, to the second.
