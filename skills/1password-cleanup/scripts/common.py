@@ -70,7 +70,9 @@ def history(item):
 
 
 def urls(item):
-    return [u.get("href", "") for u in item.get("urls") or []]
+    """Websites, primary first. op can list them in another order."""
+    links = sorted(item.get("urls") or [], key=lambda u: not u.get("primary"))
+    return [u.get("href", "") for u in links]
 
 
 def short_url(url):

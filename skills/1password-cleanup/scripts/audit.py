@@ -15,7 +15,7 @@ from common import history, host, list_items, missing_from, read_items, short_ur
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--vault", required=True)
-parser.add_argument("--against", action="append", default=[])
+parser.add_argument("--against", nargs="+", action="extend", default=[])
 parser.add_argument("--words")
 args = parser.parse_args()
 

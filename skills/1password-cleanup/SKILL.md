@@ -42,7 +42,8 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 
 - Same site, username and password is a duplicate, even if tags, title or the website path differ.
 - Archive a copy only if everything in it is also in the copy being kept. Otherwise merge first. Notes, extra fields, one-time codes, password history and attachments all count.
-- Different passwords: check whether one is in the other's password history. If so, keep the item with the newer one. If not, ask.
+- Different passwords: check whether one is in the other's password history. If so, keep the item with the newer one. If not, ask whether to combine them.
+- To combine: make a new item with the most recently edited password as the main one and the others as concealed fields labeled `password / Old`, check nothing is missing, then archive the originals. First check for passkeys (see Vaults).
 - Between a personal and a shared vault, keep the shared copy, unless its password is out of date.
 - Software licenses with the same name become one item holding every key.
 - Wallets: compare recovery phrases and keys in memory, not names. Two apps can hold the same wallet, and one app can hold several. When merging, label values that differ (`password / backup`).
@@ -63,7 +64,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Prefer `https`, once it is known to load.
 - Add a missing website when it is obvious.
 - `op` can't change the website on a Crypto Wallet item. Set it when creating the item, or edit it in the app.
-- `--url` replaces only the primary website. Others must be removed in the app.
+- `--url` replaces only the primary website, which may not be listed first. Others must be changed or removed in the app.
 - For a government or financial site, confirm the address with an official source, such as a `.gov` page that names it, before saving it.
 - A 403, timeout or bot check doesn't mean a site is dead. Try a real browser before deciding. Never get around a CAPTCHA.
 - When a site redirects, use the new address only if it clearly belongs to the same company. If it might be a lookalike, leave it and tell the user.
@@ -78,7 +79,11 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 ### Vaults
 
 - Move items to the vault for their topic (work, crypto, family) when one exists.
-- Moving an item makes a new copy and may lose its passkey. The CLI can't show which items have passkeys, so leave likely ones for the user to drag in the app.
+- `op item move` makes a new copy with a new ID and may lose its passkey. The CLI can't show which items have passkeys, so check before moving, merging or replacing a login:
+  - Last edited before June 2023, or not a login: it can't have one. Record these dates before making any edits, because each edit resets them.
+  - Otherwise, open it in the 1Password app with computer use. An item with a passkey shows a **passkey** row. `app_*` tools do this in the background: type the title in the search field, click the first result, and check the title and vault.
+- No passkey: move it with `op`. Passkey: move it in the app with computer use, by dragging it onto the vault in the sidebar or from the item's menu. Try one first, check that the row is still there, and write the exact steps here. Don't combine or recreate it with `op`.
+- Look for a copy in the destination vault first, and archive the duplicate instead of moving it.
 
 ### Item types
 
@@ -101,12 +106,14 @@ Read `references/icons.md` first. In short:
 
 ## op quirks
 
+- When `op` can't do something the user approved, do it in the 1Password app with computer use. Prefer the background `app_*` tools; take the full screen only if they can't do it. If `op` is only waiting for authorization, ask the user to approve it instead.
+- A login with a "sign in with" field points to another item, such as a Google login. If that item is moved, recreated or archived, the link can break, and `op` can't show where it points. In `op` output, such a field has the type `UNKNOWN`. `op item edit` fails on these logins, so edit them in the app.
 - Writes go one at a time. On a 409 conflict, wait 3 seconds and retry.
 - Reads can run in parallel. `op item get -` takes a JSON list of items on stdin, about 60 at a time.
 - `op item edit <id> 'expiry[delete]'` clears one field. Use the field's ID.
 - Create items with secrets by piping JSON to `op item create --vault <id> -`, never through arguments or a file. `op item template get "Crypto Wallet"` shows the fields. That type is listed as `CUSTOM`, with `category_id` 115.
 - `--tags` replaces the whole list, and `--tags ""` clears it.
-- Titles with characters like `&` can be refused by the CLI. Rename those in the app.
+- Titles with characters like `&` can be refused by the CLI.
 
 ## Keep this skill current
 
