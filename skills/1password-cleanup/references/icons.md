@@ -34,6 +34,8 @@ mkdir -p <folder>/final && swift $S/fit.swift <folder>/raw <folder>/final
 
 Use the computer-use skill and ask for access to 1Password. The macOS file picker doesn't work with background control, so this also needs full-screen control. Tell the user it takes over the screen.
 
+For a small vault, open it in the sidebar and click items in its list. That skips search, so it can't land in another vault.
+
 Do one login first with a screenshot after each step, and note where things are. Positions depend on the window, so find them again each session. For each login:
 
 1. Click search, <kbd>⌘A</kbd>, type the title, wait 1 s, press Return, wait 1.5 s.
