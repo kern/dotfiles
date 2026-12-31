@@ -3,8 +3,9 @@
 icons.py --vault ID [--collect FOLDER] [--favicon-services]
 
 Without --collect it only lists them. With it, images are saved as FOLDER/raw/N-title.png,
-with FOLDER/list.json. Only hostnames are sent, to 1Password's icon server and the sites
-themselves. --favicon-services also asks Google and DuckDuckGo, so it shares hostnames with them.
+with FOLDER/list.json. When nothing sharp turns up, the site's header logos are listed to try by hand.
+Hostnames go to 1Password's icon server and the sites themselves, and titles to Apple's App Store search.
+--favicon-services also asks Google and DuckDuckGo, so it shares hostnames with them.
 """
 import argparse
 import html
@@ -15,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from common import list_items
@@ -65,8 +66,38 @@ def size(path):
     return tuple(map(int, found)) if len(found) == 2 else (0, 0)
 
 
-def candidates(host, services):
-    base = ".".join(host.split(".")[-2:])
+def base_host(host):
+    parts = host.split(".")
+    short = len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "net", "ac", "gov")
+    return ".".join(parts[-3 if short else -2:])
+
+
+def app_store(title, host):
+    """Icons of apps whose developer website is this site. A matching name alone proves nothing."""
+    query = urlencode({"term": title.split(" / ")[0], "entity": "software", "country": "us", "limit": 8})
+    try:
+        apps = json.loads(get(f"https://itunes.apple.com/search?{query}")[0])["results"]
+    except (ValueError, KeyError):
+        return []
+    return [a["artworkUrl512"] for a in apps if a.get("artworkUrl512")
+            and base_host(urlsplit(a.get("sellerUrl") or "").hostname or "") == base_host(host)]
+
+
+def header_logos(host):
+    """Addresses of images that call themselves a logo. These need a person to look at them."""
+    found = []
+    for site in dict.fromkeys([host, "www." + base_host(host)]):
+        body, _, final = get(f"https://{site}")
+        for tag in re.findall(r"<img[^>]+>", body.decode("utf8", "replace")):
+            source = re.search(r'src=["\']?([^"\'\s>]+)', tag)
+            if source and "logo" in tag.lower() and not source[1].startswith("data:"):
+                found.append(urljoin(final, html.unescape(source[1])))
+    return list(dict.fromkeys(found))[:5]
+
+
+def candidates(title, host, services):
+    yield from app_store(title, host)
+    base = base_host(host)
     for name in dict.fromkeys([host, base]):
         yield RICH.format(name)
         site = name if name.count(".") > 1 else "www." + name
@@ -94,7 +125,7 @@ def collect(job):
     number, entry, folder, services = job
     best = (0, None)
     with tempfile.TemporaryDirectory() as temporary:
-        for n, url in enumerate(list(dict.fromkeys(candidates(entry["host"], services)))[:22]):
+        for n, url in enumerate(list(dict.fromkeys(candidates(entry["title"], entry["host"], services)))[:22]):
             if urlsplit(url).scheme not in ("http", "https"):
                 continue
             body, status, _ = get(url)
@@ -112,6 +143,8 @@ def collect(job):
             entry["file"] = f"{number}-{slug}.png"
             subprocess.run(["sips", "-s", "format", "png", "-Z", str(best[0]), str(best[1]),
                             "--out", str(folder / entry["file"])], capture_output=True)
+    if best[0] < 128:
+        entry["logos"] = header_logos(entry["host"])
     return entry
 
 
@@ -146,3 +179,5 @@ if __name__ == "__main__":
     for e in missing:
         note = "" if not args.collect else f" | {e['size']} px" if e["size"] else " | no image"
         print(f"{e['title']} | {e['user']} | {e['host']}{note}")
+        for logo in e.get("logos", []):
+            print(f"  - logo to try: {logo}")

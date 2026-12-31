@@ -62,13 +62,14 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Prefer `https`, once it is known to load.
 - Add a missing website when it is obvious.
 - `--url` replaces only the primary website. Others must be removed in the app.
+- For a government or financial site, confirm the address with an official source, such as a `.gov` page that names it, before saving it.
 - A 403, timeout or bot check doesn't mean a site is dead. Try a real browser before deciding. Never get around a CAPTCHA.
 - When a site redirects, use the new address only if it clearly belongs to the same company. If it might be a lookalike, leave it and tell the user.
 
 ### Suggest archiving
 
 - Sites that are gone, parked, for sale or `.onion`, and services that have closed even if the address still loads.
-- Expired cards, IDs and memberships. An expiry in the month the item was created is probably a typo, so ask.
+- Expired cards, IDs and memberships. An expiry in the month the item was created is probably a typo, so ask, and offer to clear just the expiry.
 - Logins with no username, and items from old jobs, schools or projects, after checking the notes.
 - Never on a rule alone: crypto wallets and recovery phrases, active financial accounts, government accounts, or someone else's items.
 
@@ -94,6 +95,7 @@ Read `references/icons.md` first. In short:
 
 - Writes go one at a time. On a 409 conflict, wait 3 seconds and retry.
 - Reads can run in parallel. `op item get -` takes a JSON list of items on stdin, about 60 at a time.
+- `op item edit <id> 'expiry[delete]'` clears one field. Use the field's ID.
 - `--tags` replaces the whole list, and `--tags ""` clears it.
 - Titles with characters like `&` can be refused by the CLI. Rename those in the app.
 
