@@ -53,6 +53,7 @@ On a remote Linux machine, use `make install/devbox` instead. It installs a tmux
 | [`ghostty/`](ghostty) | `~/.config/ghostty` | macOS |
 | [`Brewfile`](Brewfile) | Command-line tools and apps | macOS |
 | [`install.d/shared/07_ai_tools.sh`](install.d/shared/07_ai_tools.sh) | Claude Code and Codex, without the first-run setup screens | macOS, Linux |
+| [`skills/`](skills) | Skills for Claude Code and Codex, such as cleaning up 1Password | macOS, Linux |
 | [`scripts/macos-defaults.sh`](scripts/macos-defaults.sh) | System settings | macOS |
 
 To run one piece by itself, call its script in [`install.d`](install.d):
