@@ -21,7 +21,10 @@ Audit first, show the findings, get a yes, apply, verify, report.
   - `--url` only changes the primary website. To fix a second one, use the app, or a JSON template once you know the item has no passkey.
   - A template is refused if any field has no ID and no label. These are usually old form buttons. Look at them with secrets masked, then leave them out. Fields that only lack an ID get a new one, so compare them by label and value.
   - **A template edit brings hidden form details into view.** Old logins keep the browser's saved form fields without an ID, and the app doesn't show them. Once they get an ID, they show as normal text: button names, but also birth dates, maiden names and confirmation passwords. Before the edit, list those fields with values masked. Set private ones to type `CONCEALED`, and ask about leaving out the junk. Never give unlabeled fields a made-up label just to get the edit through.
-- **Passwords in plain view:** look for `STRING` fields whose value matches a concealed field, or whose label mentions a password, passcode or PIN. Change the type to `CONCEALED` with a template over stdin, then check that every value, website and the password history are the same. Skip look-alikes such as captcha answers and error counters.
+- **Passwords in plain view:** look for `STRING` fields whose value matches a concealed field, or whose label mentions a password, passcode, PIN, CVV or backup codes. Skip look-alikes such as captcha answers and error counters. `OTP` fields are working one-time codes, not plain text.
+  - Hide one with `op item edit <id> --vault <vault> '<field ID>[password]'` and no value. Nothing secret goes on the command line, and hidden form fields stay hidden. Use the field's ID, because labels can repeat or contain brackets. Don't use a template for this.
+  - Afterwards, check that every value, website and the password history are the same.
+  - A password in a custom field won't autofill. Move it to the built-in `password` field with a template, after a passkey check.
 - **Shared vaults affect other people.** Say who loses access before archiving or moving anything there.
 - **Try one item first,** compare every other field, then do the rest. Save an undo log before writing.
 - **An approval covers what was listed.** New finds need a new yes.
@@ -50,6 +53,9 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - To combine: make a new item with the most recently edited password as the main one and the others as concealed fields labeled `password / Old`, check nothing is missing, then archive the originals. First check for passkeys (see Vaults).
   - An import date says nothing about when a password changed. Don't let an imported copy's password replace one saved in normal use.
   - If the kept item has no passkey, you can add to it in place with a JSON template. It keeps its ID and icon.
+  - A login with no username may belong to another login for the same site. If the user agrees to combine them, keep the named login's password as the main one and add the other as `password / other (year)`. If several named logins could match, say which one you chose.
+  - `op` can't edit or archive a login with a "sign in with" entry. Archive it in the app, and combine into the other copy.
+  - Old form fields can hold card numbers and security codes. Conceal them, or leave that login alone.
 - Between a personal and a shared vault, keep the shared copy, unless its password is out of date.
 - Software licenses with the same name become one item holding every key.
 - Wallets: compare recovery phrases and keys in memory, not names. Two apps can hold the same wallet, and one app can hold several. When merging, label values that differ (`password / backup`).
@@ -72,6 +78,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Add a missing website when it is obvious.
 - `op` can't change the website on a Crypto Wallet item. Set it when creating the item, or edit it in the app.
 - `--url` replaces only the primary website, which may not be listed first. Others must be changed or removed in the app.
+  - If no website is marked primary, `--url` adds one and keeps the old one. Check the full list afterwards.
 - For a government or financial site, confirm the address with an official source, such as a `.gov` page that names it, before saving it.
 - A 403, timeout or bot check doesn't mean a site is dead. Check those in Chrome with the `claude-in-chrome` tools, if the user allows it, before deciding. Never sign in or get around a CAPTCHA.
   - Start with a quick `curl` of every site, then open only the unclear ones in Chrome. Try the address with and without `www`, because sometimes only one works.
