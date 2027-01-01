@@ -121,6 +121,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
   - Save every item's `updated_at` first. Tagging resets it, and passkey checks rely on it.
   - Test one item of each type, then run about five at a time and retry `409` conflicts. Expect a little over one item a second.
   - `op` approval can expire after about 10 minutes, so stop at the first authorization error and make the script skip items that already have their tag. Then it can simply be run again.
+  - Logins with a "sign in with" field may reject `--tags` with an `ItemValidator` error. Tag those in the app: **Edit**, type the tag in **Add tag**, pick it from the list, then **Save**. Check which login is open first, since several can share a name.
   - Compare every item with its copy from before the run, even if the run stops early.
 
 ### Icons
