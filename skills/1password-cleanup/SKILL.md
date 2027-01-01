@@ -112,7 +112,16 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 ### Tags
 
 - Remove tags left by imports.
-- Suggest about 20 to 30 plain topic tags, one main tag per item. Put items that don't fit in a list to review. Add them only after a yes.
+- Suggest about 20 plain topic tags for the whole account, one per item, and use the same tags in every vault. A good set: Banking, Core Accounts (email, Apple, Google, password manager), Crypto, Developer, Education, Entertainment, Events & Culture, Food & Drink, Government & ID, Health, Home & Utilities, Insurance, Investing, Kids, News & Reading, Shopping, Smart Home, Social, Software, Taxes & Legal, Travel & Cars, Work.
+  - Merge tags with only a few items into a broader one, unless they would be hard to find there. Split a tag only if it grows past about 150 items.
+  - Don't tag by person, company or vault, because vaults already separate those.
+  - Put the same service under the same tag in every vault.
+  - Assign every item before asking. Show a table of tags with counts and examples, save the full list to a private file outside the repo, and say that people who share a vault will see its tags.
+- Add them only after a yes, with `op item edit <id> --vault <vault> --tags <tag>`. This leaves passkeys and fields alone, but it replaces the item's existing tags, so include the ones to keep.
+  - Save every item's `updated_at` first. Tagging resets it, and passkey checks rely on it.
+  - Test one item of each type, then run about five at a time and retry `409` conflicts. Expect a little over one item a second.
+  - `op` approval can expire after about 10 minutes, so stop at the first authorization error and make the script skip items that already have their tag. Then it can simply be run again.
+  - Compare every item with its copy from before the run, even if the run stops early.
 
 ### Icons
 
