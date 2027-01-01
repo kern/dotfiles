@@ -18,6 +18,8 @@ Audit first, show the findings, get a yes, apply, verify, report.
 - **Archive, never delete:** `op item delete <id> --vault <vault> --archive`. Permanent deletion is the user's to do.
 - **Never show secrets.** Don't print, log or save passwords, one-time codes, card numbers or keys. Compare them in memory and report only same or different. Name fields, not values.
 - **Edit with flags only** (`--title`, `--url`, `--tags`). Editing through a JSON template can overwrite a passkey.
+  - `--url` only changes the primary website. To fix a second one, use the app, or a JSON template once you know the item has no passkey.
+  - A template is refused if any field has no ID and no label. These are usually old form buttons. Look at them with secrets masked, then leave them out. Fields that only lack an ID get a new one, so compare them by label and value.
 - **Shared vaults affect other people.** Say who loses access before archiving or moving anything there.
 - **Try one item first,** compare every other field, then do the rest. Save an undo log before writing.
 - **An approval covers what was listed.** New finds need a new yes.
@@ -44,6 +46,8 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - Archive a copy only if everything in it is also in the copy being kept. Otherwise merge first. Notes, extra fields, one-time codes, password history and attachments all count.
 - Different passwords: check whether one is in the other's password history. If so, keep the item with the newer one. If not, ask whether to combine them.
 - To combine: make a new item with the most recently edited password as the main one and the others as concealed fields labeled `password / Old`, check nothing is missing, then archive the originals. First check for passkeys (see Vaults).
+  - An import date says nothing about when a password changed. Don't let an imported copy's password replace one saved in normal use.
+  - If the kept item has no passkey, you can add to it in place with a JSON template. It keeps its ID and icon.
 - Between a personal and a shared vault, keep the shared copy, unless its password is out of date.
 - Software licenses with the same name become one item holding every key.
 - Wallets: compare recovery phrases and keys in memory, not names. Two apps can hold the same wallet, and one app can hold several. When merging, label values that differ (`password / backup`).
@@ -86,6 +90,7 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - `op item move` makes a new copy with a new ID and may lose its passkey. The CLI can't show which items have passkeys, so check before moving, merging or replacing a login:
   - Last edited before June 2023, or not a login: it can't have one. Record these dates before making any edits, because each edit resets them.
   - Otherwise, open it in the 1Password app with computer use. An item with a passkey shows a **passkey** row. `app_*` tools do this in the background: type the title in the search field, click the first result, and check the title and vault.
+  - When several items share a name, search for part of the full website address, and choose from the suggestions under the search field. Clicks on the results list may not register in the background.
 - No passkey: move it with `op`. Passkey: move it in the app with computer use, with ⋮ at the top right of the item, then **Move…**. Do one first and check that the row is still there. Don't combine or recreate it with `op`.
 - Look for a copy in the destination vault first, and archive the duplicate instead of moving it.
 
