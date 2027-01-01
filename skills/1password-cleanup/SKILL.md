@@ -20,6 +20,8 @@ Audit first, show the findings, get a yes, apply, verify, report.
 - **Edit with flags only** (`--title`, `--url`, `--tags`). Editing through a JSON template can overwrite a passkey.
   - `--url` only changes the primary website. To fix a second one, use the app, or a JSON template once you know the item has no passkey.
   - A template is refused if any field has no ID and no label. These are usually old form buttons. Look at them with secrets masked, then leave them out. Fields that only lack an ID get a new one, so compare them by label and value.
+  - **A template edit brings hidden form details into view.** Old logins keep the browser's saved form fields without an ID, and the app doesn't show them. Once they get an ID, they show as normal text: button names, but also birth dates, maiden names and confirmation passwords. Before the edit, list those fields with values masked. Set private ones to type `CONCEALED`, and ask about leaving out the junk. Never give unlabeled fields a made-up label just to get the edit through.
+- **Passwords in plain view:** look for `STRING` fields whose value matches a concealed field, or whose label mentions a password, passcode or PIN. Change the type to `CONCEALED` with a template over stdin, then check that every value, website and the password history are the same. Skip look-alikes such as captcha answers and error counters.
 - **Shared vaults affect other people.** Say who loses access before archiving or moving anything there.
 - **Try one item first,** compare every other field, then do the rest. Save an undo log before writing.
 - **An approval covers what was listed.** New finds need a new yes.
