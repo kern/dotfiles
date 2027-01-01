@@ -53,7 +53,8 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 
 - Use the name the site uses for itself, with its capitals and spacing: IKEA, not Ikea or ikea.com. Check the site when unsure.
 - No domain suffixes, unless the brand includes one (Booking.com).
-- Tell similar items apart with ` / `, not brackets: `PayPal / Old`, `Slack / Team name`.
+- Use just the site's name when the usernames tell the logins apart. Every Google login is `Google` and every X login is `X`, with no owner, email or number added. 1Password shows the username under the name.
+- Add a suffix only when the usernames don't tell them apart: they are the same, missing, or don't show which workspace or product it is. Use ` / `, not brackets: `Slack / Team name`, `Costco / 2`.
 - Match the names of similar items: if one says American Express, don't call the next AMEX.
 - If a company was renamed or bought and the login still works, update the name and the website.
 
