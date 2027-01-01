@@ -66,7 +66,10 @@ Report in groups: rename, duplicates, websites, archive, move, needs the user. F
 - `op` can't change the website on a Crypto Wallet item. Set it when creating the item, or edit it in the app.
 - `--url` replaces only the primary website, which may not be listed first. Others must be changed or removed in the app.
 - For a government or financial site, confirm the address with an official source, such as a `.gov` page that names it, before saving it.
-- A 403, timeout or bot check doesn't mean a site is dead. Try a real browser before deciding. Never get around a CAPTCHA.
+- A 403, timeout or bot check doesn't mean a site is dead. Check those in Chrome with the `claude-in-chrome` tools, if the user allows it, before deciding. Never sign in or get around a CAPTCHA.
+  - Start with a quick `curl` of every site, then open only the unclear ones in Chrome. Try the address with and without `www`, because sometimes only one works.
+  - Read the page, not just its status. Parked domains, shutdown notices and "we've moved" pages all load normally.
+  - `ERR_NAME_NOT_RESOLVED` means that address is gone, though the company may have a new one. `ERR_BLOCKED_BY_CLIENT` is Chrome or an extension blocking the page, so it says nothing about the site.
 - When a site redirects, use the new address only if it clearly belongs to the same company. If it might be a lookalike, leave it and tell the user.
 
 ### Suggest archiving
