@@ -31,6 +31,7 @@ mkdir -p <folder>/final && swift $S/fit.swift <folder>/raw <folder>/final
 - For sites that block `curl`, use Chrome if the user allows it. Don't sign in or get past bot checks.
 - Some sites draw their logo as inline SVG in the page header. Save that `<svg>` as a file, and narrow its `viewBox` to the symbol if it includes the name.
 - Look at every image yourself. Check it is that company's logo, not a stock photo, a parked page's, a parent company's, that of the company hosting the login page, or a framework's default icon. `og:image` is often just a photo.
+- A white logo on a transparent background disappears on white. Put it on the brand's dark color instead.
 - Show all of them on one local page with numbers, titles and usernames. Set only what the user approves.
 
 ## 3. Set them in the app
@@ -47,7 +48,7 @@ Do one login first with a screenshot after each step, and note where things are.
 4. Press <kbd>⇧⌘G</kbd>, wait 1 s, type the image's full path, wait 1.5 s, press Return, wait 1.5 s.
 5. Click **Open**, wait 2 s.
 6. Click **Save**, wait 2 s.
-7. Zoom in on the item's header. Check the title, vault, username and new icon.
+7. Zoom in on the item's header only. Check the title, vault, username and new icon. Fields further down can show passwords saved as plain text.
 
 Once it works, put about 6 logins in one `computer_batch`, with the zoom after each.
 
@@ -56,7 +57,8 @@ Once it works, put about 6 logins in one `computer_batch`, with the zoom after e
 | Problem | Fix |
 | --- | --- |
 | Search picks another item, often one in another vault | For names that match more than one item, search, look, then click the right one before editing |
-| A login with no username warns on Save | Click Save again |
+| A login with no username or password warns on Save | Click Save again. In a batch, always click it twice, near its right edge: once the login is saved, that spot is the gap between **Edit** and **⋮** and does nothing. Check the gap first, since positions vary |
+| Several logins share a name | Pick each from the search suggestions. Their order stays the same after a save; the order of the results list doesn't |
 | "Discard your changes?" | Keep Editing, then Save |
 | A notification covers Save, and the batch stops | Take a screenshot, save, then recheck every login in that batch |
 | `op` reports an authorization timeout | Its prompt is hidden while you hold the screen. Release control first. Take the step 4 snapshot before asking for the screen |
